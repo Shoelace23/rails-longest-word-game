@@ -1,0 +1,45 @@
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-lg border-0">
+      <div class="card-body p-5 text-center">
+        <h2 class="card-title mb-4">Results</h2>
+
+        <div class="letters-grid mb-4">
+          <% @letters.each do |letter| %>
+            <span class="letter-tile <%= @word.chars.include?(letter) ? 'used' : '' %>">
+              <%= letter %>
+            </span>
+          <% end %>
+        </div>
+
+        <p class="fs-4 mb-2">
+          Your word: <strong class="text-primary text-uppercase"><%= @word %></strong>
+          <span class="badge bg-secondary ms-2"><%= @word.length %> letters</span>
+        </p>
+
+        <% if @result == :valid %>
+          <div class="alert alert-success mt-4">
+            <div class="fs-1 mb-2">🎉</div>
+            <p class="mb-1 fw-bold"><%= @message %></p>
+            <p class="mb-0">You scored <strong><%= @word.length %> points</strong> this round.</p>
+          </div>
+          <div class="alert alert-info">
+            Total score: <strong><%= @total_score %> points</strong>
+          </div>
+        <% elsif @result == :invalid_word %>
+          <div class="alert alert-warning mt-4">
+            <div class="fs-1 mb-2">📚</div>
+            <p class="mb-0"><%= @message %></p>
+          </div>
+        <% else %>
+          <div class="alert alert-danger mt-4">
+            <div class="fs-1 mb-2">❌</div>
+            <p class="mb-0"><%= @message %></p>
+          </div>
+        <% end %>
+
+        <%= link_to "Play Again", new_path, class: "btn btn-primary btn-lg mt-3 px-5" %>
+      </div>
+    </div>
+  </div>
+</div>

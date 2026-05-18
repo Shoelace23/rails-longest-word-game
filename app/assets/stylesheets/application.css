@@ -8,3 +8,54 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+body {
+  background-color: #f0f4f8;
+  min-height: 100vh;
+}
+
+.letters-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.letter-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: #1a1a2e;
+  color: #e2c97e;
+  font-size: 1.6rem;
+  font-weight: 700;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0;
+  transition: transform 0.15s ease;
+}
+
+.letter-tile:hover {
+  transform: translateY(-2px);
+}
+
+.letter-tile.used {
+  background-color: #0d6efd;
+  color: #ffffff;
+}
+
+.card {
+  border-radius: 16px;
+}
+
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.navbar-brand {
+  font-size: 1.3rem;
+}
